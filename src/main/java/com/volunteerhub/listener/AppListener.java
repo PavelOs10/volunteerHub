@@ -1,0 +1,26 @@
+package com.volunteerhub.listener;
+
+import com.volunteerhub.util.DatabaseManager;
+import jakarta.servlet.ServletContextEvent;
+import jakarta.servlet.ServletContextListener;
+import jakarta.servlet.annotation.WebListener;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+@WebListener
+public class AppListener implements ServletContextListener {
+    private static final Logger log = LoggerFactory.getLogger(AppListener.class);
+
+    @Override
+    public void contextInitialized(ServletContextEvent sce) {
+        log.info("=== Старт приложения VolunteerHub ===");
+        DatabaseManager.init();
+        sce.getServletContext().setAttribute("appName", "VolunteerHub");
+    }
+
+    @Override
+    public void contextDestroyed(ServletContextEvent sce) {
+        log.info("=== Остановка приложения ===");
+        DatabaseManager.shutdown();
+    }
+}
