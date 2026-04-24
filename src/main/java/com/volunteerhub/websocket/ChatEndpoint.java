@@ -28,7 +28,6 @@ public class ChatEndpoint {
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm");
     private final ChatDao chatDao = new ChatDao();
 
-    /** Конфигуратор, чтобы подтащить HttpSession в WebSocket. */
     public static class Configurator extends ServerEndpointConfig.Configurator {
         @Override
         public void modifyHandshake(ServerEndpointConfig cfg, HandshakeRequest req, HandshakeResponse res) {

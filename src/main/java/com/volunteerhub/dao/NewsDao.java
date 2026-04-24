@@ -90,6 +90,18 @@ public class NewsDao {
         } catch (SQLException e) { throw new RuntimeException(e); }
     }
 
+    public void update(News n) {
+        String sql = "UPDATE news SET title = ?, content = ?, image_url = ? WHERE id = ?";
+        try (Connection c = DatabaseManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, n.getTitle());
+            ps.setString(2, n.getContent());
+            ps.setString(3, n.getImageUrl());
+            ps.setInt(4, n.getId());
+            ps.executeUpdate();
+        } catch (SQLException e) { throw new RuntimeException(e); }
+    }
+
     public void incrementViews(int id) {
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement("UPDATE news SET views = views + 1 WHERE id = ?")) {
@@ -98,7 +110,6 @@ public class NewsDao {
         } catch (SQLException e) { throw new RuntimeException(e); }
     }
 
-    /** Переключение лайка. Возвращает {нравится?, количество лайков}. */
     public int[] toggleLike(int newsId, int userId) {
         try (Connection c = DatabaseManager.getConnection()) {
             c.setAutoCommit(false);

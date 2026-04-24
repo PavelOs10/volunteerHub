@@ -33,7 +33,7 @@ public class ForumServlet extends HttpServlet {
             req.getRequestDispatcher("/WEB-INF/views/forum/create.jsp").forward(req, resp);
             return;
         }
-        // /forum/{id}
+
         try {
             int id = Integer.parseInt(path.substring(1));
             Optional<ForumTopic> t = forumDao.findTopic(id);
@@ -60,7 +60,7 @@ public class ForumServlet extends HttpServlet {
             t.setContent(req.getParameter("content").trim());
             t.setCategory(req.getParameter("category"));
             int id = forumDao.createTopic(t);
-            gamification.recalculate(u);   // может разблокировать «Оратор»
+            gamification.recalculate(u);
             SessionUtil.flashSuccess(req, "Тема создана");
             resp.sendRedirect(req.getContextPath() + "/forum/" + id);
 

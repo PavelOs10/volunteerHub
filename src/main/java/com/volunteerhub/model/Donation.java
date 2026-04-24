@@ -7,8 +7,8 @@ public class Donation {
     private int id;
     private int userId;
     private int projectId;
-    private String userName;       // join
-    private String projectTitle;   // join
+    private String userName;
+    private String projectTitle;
     private BigDecimal amount;
     private String message;
     private boolean anonymous;

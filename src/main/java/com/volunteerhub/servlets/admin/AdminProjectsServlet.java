@@ -4,7 +4,9 @@ import com.volunteerhub.dao.OrganizationDao;
 import com.volunteerhub.dao.ProjectDao;
 import com.volunteerhub.model.Project;
 import com.volunteerhub.util.SessionUtil;
+import com.volunteerhub.util.UploadUtil;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 
@@ -13,6 +15,11 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @WebServlet("/admin/projects")
+@MultipartConfig(
+        fileSizeThreshold = 512 * 1024,
+        maxFileSize       = 5L * 1024 * 1024,
+        maxRequestSize    = 8L * 1024 * 1024
+)
 public class AdminProjectsServlet extends HttpServlet {
 
     private final ProjectDao projectDao = new ProjectDao();
@@ -27,19 +34,30 @@ public class AdminProjectsServlet extends HttpServlet {
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+            throws IOException, ServletException {
         String action = req.getParameter("action");
         try {
             switch (action) {
-                case "create" -> { Project p = new Project(); fill(p, req); projectDao.create(p); SessionUtil.flashSuccess(req, "Проект добавлен"); }
+                case "create" -> {
+                    Project p = new Project();
+                    fill(p, req);
+                    handleCover(p, req, null);
+                    projectDao.create(p);
+                    SessionUtil.flashSuccess(req, "Проект добавлен");
+                }
                 case "update" -> {
                     Project p = projectDao.findById(Integer.parseInt(req.getParameter("id"))).orElseThrow();
+                    String oldCover = p.getImageUrl();
                     fill(p, req);
+                    handleCover(p, req, oldCover);
                     projectDao.update(p);
                     SessionUtil.flashSuccess(req, "Проект обновлён");
                 }
                 case "delete" -> {
-                    projectDao.delete(Integer.parseInt(req.getParameter("id")));
+                    int id = Integer.parseInt(req.getParameter("id"));
+                    projectDao.findById(id).ifPresent(p -> UploadUtil.deleteIfLocal(p.getImageUrl()));
+                    projectDao.delete(id);
                     SessionUtil.flashSuccess(req, "Проект удалён");
                 }
             }
@@ -49,12 +67,29 @@ public class AdminProjectsServlet extends HttpServlet {
         resp.sendRedirect(req.getContextPath() + "/admin/projects");
     }
 
+    private void handleCover(Project p, HttpServletRequest req, String oldCover) throws IOException, ServletException {
+        Part part = null;
+        try { part = req.getPart("coverFile"); } catch (IllegalStateException ignored) {}
+
+        String uploadedUrl = UploadUtil.save(part, UploadUtil.Kind.COVER);
+        if (uploadedUrl != null) {
+            UploadUtil.deleteIfLocal(oldCover);
+            p.setImageUrl(uploadedUrl);
+            return;
+        }
+        String urlField = req.getParameter("imageUrl");
+        if (urlField != null && !urlField.isBlank()) {
+            p.setImageUrl(urlField.trim());
+        } else if (oldCover != null) {
+            p.setImageUrl(oldCover);
+        }
+    }
+
     private void fill(Project p, HttpServletRequest req) {
         p.setOrganizationId(Integer.parseInt(req.getParameter("organizationId")));
         p.setTitle(req.getParameter("title"));
         p.setShortDesc(req.getParameter("shortDesc"));
         p.setFullDesc(req.getParameter("fullDesc"));
-        p.setImageUrl(req.getParameter("imageUrl"));
         p.setCategory(req.getParameter("category"));
         String goal = req.getParameter("goalAmount");
         p.setGoalAmount(goal == null || goal.isBlank() ? BigDecimal.ZERO : new BigDecimal(goal));

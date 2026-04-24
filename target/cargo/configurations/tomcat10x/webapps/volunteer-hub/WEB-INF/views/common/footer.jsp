@@ -5,7 +5,7 @@
 <footer class="site-footer">
     <div class="container footer-grid">
         <div class="footer-brand">
-            <span class="logo-icon">💚</span>
+            <img class="logo-icon" src="${pageContext.request.contextPath}/assets/img/logo-small.png" alt="VolunteerHub">
             <h3>VolunteerHub</h3>
             <p>Платформа добрых дел. Помогай проектам, участвуй в событиях, прокачивай уровень волонтёра.</p>
         </div>

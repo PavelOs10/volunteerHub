@@ -9,7 +9,6 @@ import jakarta.servlet.http.*;
 import java.io.IOException;
 import java.math.BigDecimal;
 
-/** Имитация пополнения баланса (без реальной оплаты). */
 @WebServlet("/topup")
 public class TopUpBalanceServlet extends HttpServlet {
 

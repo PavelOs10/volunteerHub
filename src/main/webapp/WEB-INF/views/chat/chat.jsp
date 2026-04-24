@@ -22,12 +22,13 @@
             <div class="chat-box reveal">
                 <div class="chat-messages" id="chatMessages">
                     <c:forEach var="m" items="${history}">
-                        <div class="chat-msg ${m.userId == u.id ? 'chat-msg-me' : ''}">
+                        <c:set var="mine" value="${m.userId == u.id}"/>
+                        <div class="chat-msg ${mine ? 'chat-msg-me' : ''}">
                             <span class="avatar avatar-sm">${fn:substring(m.username, 0, 1)}</span>
                             <div>
                                 <div class="chat-msg-head">
                                     <strong><c:out value="${m.username}"/></strong>
-                                    <small>${m.createdAt.hour}:${m.createdAt.minute < 10 ? '0' : ''}${m.createdAt.minute}</small>
+                                    <small>${m.timeLabel}</small>
                                 </div>
                                 <div class="chat-msg-text"><c:out value="${m.content}"/></div>
                             </div>

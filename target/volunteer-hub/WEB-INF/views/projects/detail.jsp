@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <c:set var="pageTitle" value="${project.title}"/>
 <jsp:include page="../common/header.jsp"/>
@@ -23,7 +24,7 @@
         <div class="project-main">
             <div class="card reveal">
                 <c:if test="${not empty project.imageUrl}">
-                    <img src="${project.imageUrl}" alt="" class="project-hero-img">
+                    <img src="${fn:startsWith(project.imageUrl, '/') ? pageContext.request.contextPath : ''}${project.imageUrl}" alt="" class="project-hero-img">
                 </c:if>
                 <h2>О проекте</h2>
                 <p class="project-desc"><c:out value="${project.fullDesc}"/></p>

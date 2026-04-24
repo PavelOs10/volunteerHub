@@ -57,7 +57,7 @@
                 <a href="${pageContext.request.contextPath}/projects/${p.id}" class="project-card reveal">
                     <div class="project-card-img">
                         <c:choose>
-                            <c:when test="${not empty p.imageUrl}"><img src="${p.imageUrl}" alt=""></c:when>
+                            <c:when test="${not empty p.imageUrl}"><img src="${fn:startsWith(p.imageUrl, '/') ? pageContext.request.contextPath : ''}${p.imageUrl}" alt=""></c:when>
                             <c:otherwise>
                                 <div class="project-card-placeholder">
                                     <c:choose>

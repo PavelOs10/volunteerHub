@@ -6,8 +6,8 @@
 <section class="auth-section">
     <div class="auth-card auth-card-wide reveal">
         <div class="auth-head">
-            <span class="logo-icon big">🌱</span>
-            <h1>Создайте аккаунт</h1>
+            <img class="auth-logo" src="${pageContext.request.contextPath}/assets/img/logo-full.png" alt="VolunteerHub">
+            <h1>Присоединяйтесь</h1>
             <p class="muted">Бонус новичку: <strong>500 ₽</strong> стартового демо-баланса</p>
         </div>
 

@@ -1,29 +1,12 @@
-/* =============================================
-   VolunteerHub — клиентский JS
-   =============================================
-   Сгруппировано по разделам:
-     1. Toast auto-hide
-     2. User dropdown
-     3. Accordion
-     4. Reveal-on-scroll
-     5. Animated counters
-     6. News likes (AJAX)
-     7. WebSocket чат
-     8. Leaflet карта
-     9. Календарь событий
-    10. Вспомогательные helpers
-   ============================================= */
 
 (function () {
     'use strict';
 
-    /* 1 ─── TOAST AUTO-HIDE ───────────────────────── */
     document.querySelectorAll('.toast[data-autohide]').forEach(t => {
         setTimeout(() => { t.style.transition = 'opacity .4s'; t.style.opacity = '0'; }, 4500);
         setTimeout(() => t.remove(), 5000);
     });
 
-    /* 2 ─── USER DROPDOWN ─────────────────────────── */
     window.toggleUserMenu = function (e) {
         e.stopPropagation();
         document.getElementById('userDropdown')?.classList.toggle('open');
@@ -32,14 +15,12 @@
         document.getElementById('userDropdown')?.classList.remove('open');
     });
 
-    /* 3 ─── ACCORDION (класс .acc-head внутри .acc-item) ─ */
     document.querySelectorAll('.acc-item > .acc-head').forEach(head => {
         head.addEventListener('click', () => {
             head.parentElement.classList.toggle('acc-open');
         });
     });
 
-    /* 4 ─── REVEAL ON SCROLL ──────────────────────── */
     const io = new IntersectionObserver(entries => {
         entries.forEach(en => {
             if (en.isIntersecting) {
@@ -55,7 +36,6 @@
         io.observe(el);
     });
 
-    /* 5 ─── ANIMATED COUNTERS ─────────────────────── */
     const counterIO = new IntersectionObserver(entries => {
         entries.forEach(en => {
             if (!en.isIntersecting) return;
@@ -80,7 +60,6 @@
         return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     }
 
-    /* 6 ─── NEWS LIKES (AJAX) ─────────────────────── */
     window.toggleLike = function (btn) {
         const id = btn.dataset.id;
         const ctx = inferContextPath();
@@ -103,7 +82,6 @@
         .catch(err => { if (err.message !== 'unauth') console.warn(err); });
     };
 
-    /* 7 ─── WEBSOCKET ЧАТ ────────────────────────── */
     if (window.__CHAT) {
         const cfg = window.__CHAT;
         const msgs = document.getElementById('chatMessages');
@@ -155,7 +133,6 @@
         connect();
     }
 
-    /* 8 ─── LEAFLET КАРТА ─────────────────────────── */
     if (window.__MAP && typeof L !== 'undefined') {
         const map = L.map('map').setView([57.75, 50.0], 4);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -196,7 +173,6 @@
             .catch(err => console.warn('Map load failed:', err));
     }
 
-    /* 9 ─── КАЛЕНДАРЬ СОБЫТИЙ ─────────────────────── */
     if (window.__EVENTS) {
         const today = new Date();
         let cy = today.getFullYear(), cm = today.getMonth() + 1;
@@ -205,18 +181,22 @@
 
         function renderCal() {
             const title = document.getElementById('calTitle');
+            const names = document.getElementById('calNames');
             const grid = document.getElementById('calGrid');
             if (!title || !grid) return;
             title.textContent = MONTHS[cm - 1] + ' ' + cy;
+
+            if (names) {
+                names.innerHTML = '';
+                DAYS.forEach(d => {
+                    const el = document.createElement('div');
+                    el.className = 'cal-day-name';
+                    el.textContent = d;
+                    names.appendChild(el);
+                });
+            }
+
             grid.innerHTML = '';
-
-            DAYS.forEach(d => {
-                const el = document.createElement('div');
-                el.className = 'cal-day-name';
-                el.textContent = d;
-                grid.appendChild(el);
-            });
-
             const first = new Date(cy, cm - 1, 1);
             let pad = first.getDay() - 1;
             if (pad < 0) pad = 6;
@@ -239,6 +219,14 @@
                 }
                 grid.appendChild(cell);
             }
+
+            const totalCells = pad + daysIn;
+            const cellsToFill = 42 - totalCells;
+            for (let i = 0; i < cellsToFill; i++) {
+                const e = document.createElement('div');
+                e.className = 'cal-day empty';
+                grid.appendChild(e);
+            }
         }
         window.calPrev = function () { if (--cm < 1) { cm = 12; cy--; } renderCal(); };
         window.calNext = function () { if (++cm > 12) { cm = 1; cy++; } renderCal(); };
@@ -250,15 +238,14 @@
         };
     }
 
-    /* 10 ─── HELPERS ─────────────────────────────── */
     function inferContextPath() {
-        // Определяем context path из первой ссылки навигации
+
         const a = document.querySelector('.main-nav a[href]');
         if (!a) return '';
         const url = new URL(a.href);
         const m = url.pathname.match(/^(\/[^/]+)?\//);
         if (!m) return '';
-        // pathname начинается с /ctx/page → ctx = все до последнего сегмента
+
         const parts = url.pathname.split('/').filter(Boolean);
         if (parts.length <= 1) return '';
         return '/' + parts[0];

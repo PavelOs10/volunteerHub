@@ -23,6 +23,18 @@ public class ChatDao {
             this.id = id; this.userId = userId; this.username = username;
             this.avatar = avatar; this.content = content; this.createdAt = createdAt;
         }
+
+        public int getId()                 { return id; }
+        public int getUserId()             { return userId; }
+        public String getUsername()        { return username; }
+        public String getAvatar()          { return avatar; }
+        public String getContent()         { return content; }
+        public LocalDateTime getCreatedAt(){ return createdAt; }
+
+        public String getTimeLabel() {
+            if (createdAt == null) return "";
+            return String.format("%02d:%02d", createdAt.getHour(), createdAt.getMinute());
+        }
     }
 
     public int save(int userId, String content) {
@@ -34,7 +46,6 @@ public class ChatDao {
         } catch (SQLException e) { throw new RuntimeException(e); }
     }
 
-    /** Последние N сообщений (в хронологическом порядке). */
     public List<ChatRecord> loadRecent(int limit) {
         String sql = """
             SELECT m.id, m.user_id, m.content, m.created_at, u.username, u.avatar_url

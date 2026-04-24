@@ -57,7 +57,7 @@ public class RegisterServlet extends HttpServlet {
         int id = userDao.create(u);
 
         User created = userDao.findById(id).orElseThrow();
-        // стартовый баланс для демо-режима — 500 ₽
+
         userDao.topUpBalance(id, new BigDecimal("500"));
         created = userDao.findById(id).orElseThrow();
         SessionUtil.login(req, created);

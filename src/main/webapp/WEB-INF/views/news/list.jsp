@@ -22,7 +22,7 @@
                 </header>
                 <h2><a href="${pageContext.request.contextPath}/news/${n.id}"><c:out value="${n.title}"/></a></h2>
                 <c:if test="${not empty n.imageUrl}">
-                    <img src="${n.imageUrl}" alt="" class="news-img">
+                    <img src="${fn:startsWith(n.imageUrl, '/') ? pageContext.request.contextPath : ''}${n.imageUrl}" alt="" class="news-img">
                 </c:if>
                 <p class="news-content">
                     <c:out value="${fn:length(n.content) > 300 ? fn:substring(n.content, 0, 300).concat('...') : n.content}"/>

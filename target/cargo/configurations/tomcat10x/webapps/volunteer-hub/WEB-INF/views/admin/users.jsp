@@ -8,10 +8,14 @@
     <div class="admin-head reveal">
         <h1>⚙️ Админ-панель</h1>
         <nav class="admin-nav">
-            <a href="${pageContext.request.contextPath}/admin">Обзор</a>
+            <a href="${pageContext.request.contextPath}/admin" >Обзор</a>
             <a href="${pageContext.request.contextPath}/admin/users" class="active">Пользователи</a>
-            <a href="${pageContext.request.contextPath}/admin/organizations">Организации</a>
-            <a href="${pageContext.request.contextPath}/admin/projects">Проекты</a>
+            <a href="${pageContext.request.contextPath}/admin/organizations" >Организации</a>
+            <a href="${pageContext.request.contextPath}/admin/projects" >Проекты</a>
+            <a href="${pageContext.request.contextPath}/admin/events" >События</a>
+            <a href="${pageContext.request.contextPath}/admin/news" >Новости</a>
+            <a href="${pageContext.request.contextPath}/admin/forum" >Форум</a>
+            <a href="${pageContext.request.contextPath}/admin/reviews" >Отзывы</a>
         </nav>
     </div>
 

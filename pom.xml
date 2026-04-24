@@ -21,7 +21,7 @@
     </properties>
 
     <dependencies>
-        <!-- Jakarta Servlet API (для Tomcat 10+) -->
+
         <dependency>
             <groupId>jakarta.servlet</groupId>
             <artifactId>jakarta.servlet-api</artifactId>
@@ -29,7 +29,6 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- Jakarta Server Pages (JSP) -->
         <dependency>
             <groupId>jakarta.servlet.jsp</groupId>
             <artifactId>jakarta.servlet.jsp-api</artifactId>
@@ -37,7 +36,6 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- JSTL (теги forEach, if, fmt и т.д.) -->
         <dependency>
             <groupId>jakarta.servlet.jsp.jstl</groupId>
             <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
@@ -49,7 +47,6 @@
             <version>3.0.1</version>
         </dependency>
 
-        <!-- WebSocket API для чата -->
         <dependency>
             <groupId>jakarta.websocket</groupId>
             <artifactId>jakarta.websocket-api</artifactId>
@@ -63,28 +60,24 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- PostgreSQL JDBC driver -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <version>42.7.3</version>
         </dependency>
 
-        <!-- HikariCP — пул соединений -->
         <dependency>
             <groupId>com.zaxxer</groupId>
             <artifactId>HikariCP</artifactId>
             <version>5.1.0</version>
         </dependency>
 
-        <!-- Хэширование паролей (BCrypt) -->
         <dependency>
             <groupId>org.mindrot</groupId>
             <artifactId>jbcrypt</artifactId>
             <version>0.4</version>
         </dependency>
 
-        <!-- JSON (Jackson) для REST-подобных ответов карты/чата -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
@@ -96,7 +89,6 @@
             <version>2.17.1</version>
         </dependency>
 
-        <!-- Логирование -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
@@ -118,7 +110,6 @@
                 <version>3.4.0</version>
             </plugin>
 
-            <!-- Cargo plugin — чтобы запускать Tomcat 10 одной командой: mvn cargo:run -->
             <plugin>
                 <groupId>org.codehaus.cargo</groupId>
                 <artifactId>cargo-maven3-plugin</artifactId>

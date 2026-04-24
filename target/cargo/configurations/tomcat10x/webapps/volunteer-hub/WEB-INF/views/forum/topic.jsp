@@ -19,10 +19,8 @@
             <c:if test="${topic.pinned}"><span class="pin">📌</span></c:if>
             <c:out value="${topic.title}"/>
         </h1>
-        <div class="topic-content">
-            <c:forEach var="para" items="${fn:split(topic.content, '\n')}">
-                <p><c:out value="${para}"/></p>
-            </c:forEach>
+        <div class="topic-content pre-line">
+            <c:out value="${topic.content}"/>
         </div>
     </article>
 
@@ -33,10 +31,11 @@
             <div class="reply-item reveal">
                 <span class="avatar avatar-sm">${fn:substring(r.authorName, 0, 1)}</span>
                 <div class="reply-body">
-                    <header><strong><c:out value="${r.authorName}"/></strong>
-                        <small>${r.createdAt.dayOfMonth}.${r.createdAt.monthValue} в ${r.createdAt.hour}:${r.createdAt.minute < 10 ? '0' : ''}${r.createdAt.minute}</small>
+                    <header>
+                        <strong><c:out value="${r.authorName}"/></strong>
+                        <small>${r.createdAt.dayOfMonth}.${r.createdAt.monthValue}.${r.createdAt.year}</small>
                     </header>
-                    <p><c:out value="${r.content}"/></p>
+                    <p class="pre-line"><c:out value="${r.content}"/></p>
                 </div>
             </div>
         </c:forEach>

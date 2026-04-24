@@ -11,7 +11,6 @@ import java.util.Optional;
 
 public class UserDao {
 
-    /** Маппинг ResultSet -> User. */
     private User map(ResultSet rs) throws SQLException {
         User u = new User();
         u.setId(rs.getInt("id"));
@@ -115,7 +114,6 @@ public class UserDao {
         } catch (SQLException e) { throw new RuntimeException(e); }
     }
 
-    /** Изменение баланса (может быть отрицательным — списание). */
     public void addToBalance(Connection conn, int userId, BigDecimal delta) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(
                 "UPDATE users SET balance = balance + ? WHERE id = ?")) {
@@ -125,7 +123,6 @@ public class UserDao {
         }
     }
 
-    /** Учёт донатов + XP. */
     public void addDonationStats(Connection conn, int userId, BigDecimal amount, int xpDelta) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(
                 "UPDATE users SET total_donated = total_donated + ?, xp = xp + ? WHERE id = ?")) {
@@ -165,7 +162,6 @@ public class UserDao {
         return list;
     }
 
-    /** Топ по XP — для рейтинга волонтёров. */
     public List<User> topByXp(int limit) {
         String sql = "SELECT * FROM users WHERE role = 'USER' AND is_blocked = FALSE ORDER BY xp DESC LIMIT ?";
         List<User> list = new ArrayList<>();

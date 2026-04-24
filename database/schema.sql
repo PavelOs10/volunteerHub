@@ -1,10 +1,3 @@
--- ============================================================
--- VolunteerHub — схема базы данных PostgreSQL
--- ============================================================
--- Создание БД:
---   createdb volunteerhub
---   psql -d volunteerhub -f schema.sql
--- ============================================================
 
 DROP TABLE IF EXISTS event_participants CASCADE;
 DROP TABLE IF EXISTS user_achievements CASCADE;
@@ -21,9 +14,6 @@ DROP TABLE IF EXISTS organizations CASCADE;
 DROP TABLE IF EXISTS achievements CASCADE;
 DROP TABLE IF EXISTS users CASCADE;
 
--- ============================================================
--- Пользователи
--- ============================================================
 CREATE TABLE users (
     id              SERIAL PRIMARY KEY,
     username        VARCHAR(50)  NOT NULL UNIQUE,
@@ -49,9 +39,6 @@ CREATE TABLE users (
 CREATE INDEX idx_users_email    ON users(email);
 CREATE INDEX idx_users_username ON users(username);
 
--- ============================================================
--- Благотворительные организации
--- ============================================================
 CREATE TABLE organizations (
     id            SERIAL PRIMARY KEY,
     name          VARCHAR(150) NOT NULL UNIQUE,
@@ -61,14 +48,11 @@ CREATE TABLE organizations (
     email         VARCHAR(120),
     phone         VARCHAR(30),
     address       VARCHAR(255),
-    category      VARCHAR(50),      -- дети, животные, экология, медицина ...
+    category      VARCHAR(50),
     is_verified   BOOLEAN      NOT NULL DEFAULT FALSE,
     created_at    TIMESTAMP    NOT NULL DEFAULT NOW()
 );
 
--- ============================================================
--- Волонтёрские проекты (они же благотворительные сборы)
--- ============================================================
 CREATE TABLE projects (
     id              SERIAL PRIMARY KEY,
     organization_id INTEGER      NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
@@ -91,9 +75,6 @@ CREATE TABLE projects (
 CREATE INDEX idx_projects_org    ON projects(organization_id);
 CREATE INDEX idx_projects_status ON projects(status);
 
--- ============================================================
--- Пожертвования
--- ============================================================
 CREATE TABLE donations (
     id          SERIAL PRIMARY KEY,
     user_id     INTEGER      NOT NULL REFERENCES users(id)    ON DELETE CASCADE,
@@ -107,9 +88,6 @@ CREATE TABLE donations (
 CREATE INDEX idx_donations_user    ON donations(user_id);
 CREATE INDEX idx_donations_project ON donations(project_id);
 
--- ============================================================
--- Новости (лента)
--- ============================================================
 CREATE TABLE news (
     id          SERIAL PRIMARY KEY,
     author_id   INTEGER      NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -127,9 +105,6 @@ CREATE TABLE news_likes (
     PRIMARY KEY (user_id, news_id)
 );
 
--- ============================================================
--- События (календарь)
--- ============================================================
 CREATE TABLE events (
     id              SERIAL PRIMARY KEY,
     organization_id INTEGER      REFERENCES organizations(id) ON DELETE SET NULL,
@@ -151,9 +126,6 @@ CREATE TABLE event_participants (
     PRIMARY KEY (event_id, user_id)
 );
 
--- ============================================================
--- Форум
--- ============================================================
 CREATE TABLE forum_topics (
     id         SERIAL PRIMARY KEY,
     author_id  INTEGER      NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -174,9 +146,6 @@ CREATE TABLE forum_replies (
     created_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
--- ============================================================
--- Отзывы о сайте
--- ============================================================
 CREATE TABLE reviews (
     id         SERIAL PRIMARY KEY,
     user_id    INTEGER   NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -186,9 +155,6 @@ CREATE TABLE reviews (
     created_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
--- ============================================================
--- Достижения (геймификация)
--- ============================================================
 CREATE TABLE achievements (
     id          SERIAL PRIMARY KEY,
     code        VARCHAR(50)  NOT NULL UNIQUE,
@@ -197,7 +163,7 @@ CREATE TABLE achievements (
     icon        VARCHAR(10),
     xp_reward   INTEGER      NOT NULL DEFAULT 100,
     threshold   INTEGER      NOT NULL DEFAULT 1,
-    metric      VARCHAR(30)  NOT NULL    -- donations_count, total_donated, events_joined ...
+    metric      VARCHAR(30)  NOT NULL
 );
 
 CREATE TABLE user_achievements (
@@ -207,9 +173,6 @@ CREATE TABLE user_achievements (
     PRIMARY KEY (user_id, achievement_id)
 );
 
--- ============================================================
--- Чат (общий)
--- ============================================================
 CREATE TABLE chat_messages (
     id         SERIAL PRIMARY KEY,
     user_id    INTEGER   NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -219,11 +182,6 @@ CREATE TABLE chat_messages (
 
 CREATE INDEX idx_chat_created ON chat_messages(created_at DESC);
 
--- ============================================================
--- Тестовые данные (seed)
--- ============================================================
--- Пароли у всех: "password123" (хэш BCrypt)
--- Сгенерируй свои через BCryptUtil.hash() при первом запуске, это демо-хэш.
 INSERT INTO users (username, email, password_hash, full_name, city, role, xp, level, volunteer_hours, total_donated, balance) VALUES
 ('admin',   'admin@vhub.ru',  '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Админ Админович',     'Москва',         'ADMIN', 5000, 10, 120, 50000, 10000),
 ('anna',    'anna@mail.ru',   '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', 'Анна Волкова',         'Санкт-Петербург','USER',  1200, 4,  30,  5000,  3000),
@@ -314,9 +272,3 @@ INSERT INTO chat_messages (user_id, content) VALUES
 (3, 'Я! Встретимся у метро?'),
 (4, 'Ребята, спасибо за помощь в прошлый раз — было супер!'),
 (1, 'Отличная идея с акцией «Тёплая осень», пишите в форум кто хочет повторить.');
-
--- ============================================================
--- Готово! Пользователи для тестирования:
---   admin@vhub.ru / password123  (ADMIN)
---   demo@mail.ru  / password123  (USER, баланс 1000 ₽)
--- ============================================================

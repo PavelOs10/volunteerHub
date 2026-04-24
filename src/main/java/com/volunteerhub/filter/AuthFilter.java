@@ -7,7 +7,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-/** Требует авторизации для защищённых разделов. */
 @WebFilter(filterName = "AuthFilter", urlPatterns = {
         "/profile/*", "/donate/*", "/forum/create", "/forum/reply",
         "/events/join", "/events/leave", "/news/like", "/reviews/create",

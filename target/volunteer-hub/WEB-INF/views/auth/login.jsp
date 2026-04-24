@@ -6,8 +6,8 @@
 <section class="auth-section">
     <div class="auth-card reveal">
         <div class="auth-head">
-            <span class="logo-icon big">💚</span>
-            <h1>С возвращением</h1>
+            <img class="auth-logo" src="${pageContext.request.contextPath}/assets/img/logo-full.png" alt="VolunteerHub">
+            <h1>Рады видеть снова</h1>
             <p class="muted">Войди, чтобы продолжить делать добро</p>
         </div>
 

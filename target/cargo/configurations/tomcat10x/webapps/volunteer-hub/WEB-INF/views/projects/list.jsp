@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <c:set var="pageTitle" value="Проекты"/>
 <jsp:include page="../common/header.jsp"/>
@@ -37,7 +38,7 @@
             <a href="${pageContext.request.contextPath}/projects/${p.id}" class="project-card reveal">
                 <div class="project-card-img">
                     <c:choose>
-                        <c:when test="${not empty p.imageUrl}"><img src="${p.imageUrl}" alt=""></c:when>
+                        <c:when test="${not empty p.imageUrl}"><img src="${fn:startsWith(p.imageUrl, '/') ? pageContext.request.contextPath : ''}${p.imageUrl}" alt=""></c:when>
                         <c:otherwise>
                             <div class="project-card-placeholder">
                                 <c:choose>

@@ -10,7 +10,6 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Properties;
 
-/** Единая точка доступа к БД через пул HikariCP. */
 public final class DatabaseManager {
 
     private static final Logger log = LoggerFactory.getLogger(DatabaseManager.class);
@@ -18,7 +17,6 @@ public final class DatabaseManager {
 
     private DatabaseManager() {}
 
-    /** Инициализация пула при старте приложения. Вызывается из AppListener. */
     public static synchronized void init() {
         if (dataSource != null) return;
 

@@ -10,6 +10,7 @@ com/volunteerhub/servlets/profile/EditProfileServlet.class
 com/volunteerhub/model/Event.class
 com/volunteerhub/model/Donation.class
 com/volunteerhub/util/DatabaseManager.class
+com/volunteerhub/servlets/admin/AdminNewsServlet.class
 com/volunteerhub/servlets/profile/ProfileServlet.class
 com/volunteerhub/servlets/profile/TopUpBalanceServlet.class
 com/volunteerhub/dao/ProjectDao.class
@@ -26,10 +27,12 @@ com/volunteerhub/dao/ReviewDao.class
 com/volunteerhub/dao/UserDao.class
 com/volunteerhub/model/Review.class
 com/volunteerhub/util/GamificationService.class
+com/volunteerhub/util/UploadUtil.class
 com/volunteerhub/servlets/donate/DonateServlet.class
 com/volunteerhub/servlets/admin/AdminUsersServlet.class
 com/volunteerhub/dao/EventDao.class
 com/volunteerhub/dao/AchievementDao.class
+com/volunteerhub/servlets/admin/AdminReviewsServlet.class
 com/volunteerhub/servlets/news/NewsServlet.class
 com/volunteerhub/servlets/EventsServlet.class
 com/volunteerhub/servlets/review/ReviewsServlet.class
@@ -41,12 +44,16 @@ com/volunteerhub/model/ForumReply.class
 com/volunteerhub/dao/NewsDao.class
 com/volunteerhub/model/User.class
 com/volunteerhub/model/News.class
+com/volunteerhub/servlets/UploadServlet.class
 com/volunteerhub/filter/AdminFilter.class
 com/volunteerhub/servlets/HomeServlet.class
 com/volunteerhub/util/SessionUtil.class
+com/volunteerhub/servlets/admin/AdminEventsServlet.class
 com/volunteerhub/servlets/OrganizationsServlet.class
+com/volunteerhub/util/UploadUtil$Kind.class
 com/volunteerhub/websocket/ChatEndpoint$Configurator.class
 com/volunteerhub/servlets/auth/RegisterServlet.class
 com/volunteerhub/servlets/ChatServlet.class
+com/volunteerhub/servlets/admin/AdminForumServlet.class
 com/volunteerhub/dao/ForumDao.class
 com/volunteerhub/servlets/admin/AdminDashboardServlet.class

@@ -67,7 +67,7 @@
     </div>
 
     <div class="accordion">
-        <!-- Достижения -->
+
         <div class="acc-item acc-open">
             <button class="acc-head"><span>🏆 Достижения</span><span class="acc-chev">▾</span></button>
             <div class="acc-body">
@@ -85,8 +85,7 @@
             </div>
         </div>
 
-        <!-- Мои пожертвования -->
-        <div class="acc-item">
+        <div class="acc-item acc-open">
             <button class="acc-head"><span>❤️ Мои пожертвования</span><span class="acc-chev">▾</span></button>
             <div class="acc-body">
                 <c:choose>
@@ -112,8 +111,7 @@
             </div>
         </div>
 
-        <!-- Мои события -->
-        <div class="acc-item">
+        <div class="acc-item acc-open">
             <button class="acc-head"><span>📅 Мои события</span><span class="acc-chev">▾</span></button>
             <div class="acc-body">
                 <c:choose>

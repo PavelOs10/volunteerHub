@@ -28,14 +28,6 @@ public class DonationDao {
         return d;
     }
 
-    /**
-     * Атомарное создание пожертвования:
-     *  1) списание с баланса пользователя,
-     *  2) добавление к собранным проекта,
-     *  3) статистика + XP пользователю,
-     *  4) запись в donations.
-     * Возвращает итоговую XP-дельту (для геймификации).
-     */
     public int createTransactional(int userId, int projectId, BigDecimal amount,
                                    String message, boolean anonymous) {
         int xpEarned = calcXp(amount);
@@ -46,7 +38,7 @@ public class DonationDao {
         try (Connection c = DatabaseManager.getConnection()) {
             c.setAutoCommit(false);
             try {
-                // 1. Проверка баланса
+
                 try (PreparedStatement chk = c.prepareStatement(
                         "SELECT balance FROM users WHERE id = ? FOR UPDATE")) {
                     chk.setInt(1, userId);
@@ -81,7 +73,6 @@ public class DonationDao {
         return xpEarned;
     }
 
-    /** 1 XP за каждые 10 ₽. */
     public static int calcXp(BigDecimal amount) {
         return amount.divide(BigDecimal.TEN, 0, java.math.RoundingMode.DOWN).intValue();
     }

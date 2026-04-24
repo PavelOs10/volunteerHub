@@ -3,12 +3,20 @@ package com.volunteerhub.servlets.profile;
 import com.volunteerhub.dao.UserDao;
 import com.volunteerhub.model.User;
 import com.volunteerhub.util.SessionUtil;
+import com.volunteerhub.util.UploadUtil;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
+
 import java.io.IOException;
 
 @WebServlet("/profile/edit")
+@MultipartConfig(
+        fileSizeThreshold = 512 * 1024,
+        maxFileSize       = 3L * 1024 * 1024,
+        maxRequestSize    = 5L * 1024 * 1024
+)
 public class EditProfileServlet extends HttpServlet {
 
     private final UserDao userDao = new UserDao();
@@ -21,14 +29,25 @@ public class EditProfileServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
-            throws IOException {
+            throws IOException, ServletException {
         User u = SessionUtil.currentUser(req);
         u.setFullName(trim(req.getParameter("fullName")));
         u.setPhone(trim(req.getParameter("phone")));
         u.setCity(trim(req.getParameter("city")));
         u.setBio(trim(req.getParameter("bio")));
-        String avatar = trim(req.getParameter("avatarUrl"));
-        if (avatar != null && !avatar.isBlank()) u.setAvatarUrl(avatar);
+
+        try {
+            Part avatarPart = req.getPart("avatarFile");
+            String newUrl = UploadUtil.saveAvatar(avatarPart);
+            if (newUrl != null) {
+                UploadUtil.deleteIfLocal(u.getAvatarUrl());
+                u.setAvatarUrl(newUrl);
+            }
+        } catch (IOException ex) {
+            SessionUtil.flashError(req, "Ошибка загрузки аватара: " + ex.getMessage());
+            resp.sendRedirect(req.getContextPath() + "/profile/edit");
+            return;
+        }
 
         userDao.updateProfile(u);
         SessionUtil.refresh(req, userDao.findById(u.getId()).orElse(u));

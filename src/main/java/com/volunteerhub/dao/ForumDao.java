@@ -133,6 +133,39 @@ public class ForumDao {
         } catch (SQLException e) { throw new RuntimeException(e); }
     }
 
+    public void updateTopic(ForumTopic t) {
+        String sql = """
+            UPDATE forum_topics SET title=?, content=?, category=?, is_pinned=?, is_closed=?
+            WHERE id=?
+            """;
+        try (Connection c = DatabaseManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, t.getTitle());
+            ps.setString(2, t.getContent());
+            ps.setString(3, t.getCategory());
+            ps.setBoolean(4, t.isPinned());
+            ps.setBoolean(5, t.isClosed());
+            ps.setInt(6, t.getId());
+            ps.executeUpdate();
+        } catch (SQLException e) { throw new RuntimeException(e); }
+    }
+
+    public void togglePin(int id) {
+        try (Connection c = DatabaseManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "UPDATE forum_topics SET is_pinned = NOT is_pinned WHERE id = ?")) {
+            ps.setInt(1, id); ps.executeUpdate();
+        } catch (SQLException e) { throw new RuntimeException(e); }
+    }
+
+    public void toggleClose(int id) {
+        try (Connection c = DatabaseManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(
+                     "UPDATE forum_topics SET is_closed = NOT is_closed WHERE id = ?")) {
+            ps.setInt(1, id); ps.executeUpdate();
+        } catch (SQLException e) { throw new RuntimeException(e); }
+    }
+
     public int countTopicsByUser(int userId) {
         try (Connection c = DatabaseManager.getConnection();
              PreparedStatement ps = c.prepareStatement(

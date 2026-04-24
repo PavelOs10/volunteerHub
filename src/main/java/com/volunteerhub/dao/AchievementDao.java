@@ -37,7 +37,6 @@ public class AchievementDao {
         return list;
     }
 
-    /** Достижения пользователя с пометкой unlocked (или нет). */
     public List<Achievement> findForUser(int userId) {
         String sql = """
             SELECT a.*, ua.unlocked_at
@@ -54,7 +53,6 @@ public class AchievementDao {
         return list;
     }
 
-    /** Регистрация разблокировки. Возвращает true если новая. */
     public boolean unlock(Connection conn, int userId, int achId) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(
                 "INSERT INTO user_achievements(user_id, achievement_id) VALUES (?,?) ON CONFLICT DO NOTHING")) {

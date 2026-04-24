@@ -42,11 +42,10 @@ public class DonateServlet extends HttpServlet {
 
             int xpEarned = donationDao.createTransactional(user.getId(), projectId, amount, message, anon);
 
-            // перечитать пользователя из БД
             User fresh = userDao.findById(user.getId()).orElseThrow();
-            // Пересчёт уровня + разблокировка достижений
+
             List<Achievement> newAch = gamification.recalculate(fresh);
-            // Обновить сессию
+
             SessionUtil.refresh(req, userDao.findById(user.getId()).orElse(fresh));
 
             StringBuilder msg = new StringBuilder();

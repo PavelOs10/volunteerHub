@@ -18,14 +18,14 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
           integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
     <link rel="stylesheet" href="${ctx}/assets/css/main.css">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💚%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="${ctx}/assets/img/favicon.png">
 </head>
 <body>
 
 <header class="site-header">
     <div class="container nav">
         <a href="${ctx}/" class="logo">
-            <span class="logo-icon">💚</span>
+            <img class="logo-icon" src="${ctx}/assets/img/logo-small.png" alt="VolunteerHub">
             <span class="logo-text">Volunteer<em>Hub</em></span>
         </a>
 

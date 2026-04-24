@@ -28,9 +28,14 @@
 /Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/servlets/MapServlet.java
 /Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/servlets/OrganizationsServlet.java
 /Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/servlets/ProjectsServlet.java
+/Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/servlets/UploadServlet.java
 /Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/servlets/admin/AdminDashboardServlet.java
+/Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/servlets/admin/AdminEventsServlet.java
+/Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/servlets/admin/AdminForumServlet.java
+/Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/servlets/admin/AdminNewsServlet.java
 /Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/servlets/admin/AdminOrganizationsServlet.java
 /Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/servlets/admin/AdminProjectsServlet.java
+/Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/servlets/admin/AdminReviewsServlet.java
 /Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/servlets/admin/AdminUsersServlet.java
 /Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/servlets/auth/LoginServlet.java
 /Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/servlets/auth/LogoutServlet.java
@@ -47,4 +52,5 @@
 /Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/util/GamificationService.java
 /Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/util/PasswordUtil.java
 /Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/util/SessionUtil.java
+/Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/util/UploadUtil.java
 /Users/leej/Documents/Project/Vladimir/src/main/java/com/volunteerhub/websocket/ChatEndpoint.java

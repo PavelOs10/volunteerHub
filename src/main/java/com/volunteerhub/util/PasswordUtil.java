@@ -2,7 +2,6 @@ package com.volunteerhub.util;
 
 import org.mindrot.jbcrypt.BCrypt;
 
-/** Хэширование паролей BCrypt. */
 public final class PasswordUtil {
     private PasswordUtil() {}
 

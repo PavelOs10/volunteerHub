@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 public class News {
     private int id;
     private int authorId;
-    private String authorName;  // join
+    private String authorName;
     private String authorAvatar;
     private String title;
     private String content;

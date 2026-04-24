@@ -16,12 +16,10 @@
         </header>
         <h1><c:out value="${newsItem.title}"/></h1>
         <c:if test="${not empty newsItem.imageUrl}">
-            <img src="${newsItem.imageUrl}" alt="" class="news-img">
+            <img src="${fn:startsWith(newsItem.imageUrl, '/') ? pageContext.request.contextPath : ''}${newsItem.imageUrl}" alt="" class="news-img">
         </c:if>
-        <div class="news-body">
-            <c:forEach var="para" items="${fn:split(newsItem.content, '\n')}">
-                <p><c:out value="${para}"/></p>
-            </c:forEach>
+        <div class="news-body pre-line">
+            <c:out value="${newsItem.content}"/>
         </div>
         <footer class="news-foot">
             <button class="like-btn ${newsItem.likedByCurrentUser ? 'liked' : ''}"

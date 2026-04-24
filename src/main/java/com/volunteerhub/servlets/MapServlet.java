@@ -22,7 +22,7 @@ public class MapServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        // Если запросили JSON, отдаём данные. Иначе — HTML.
+
         String format = req.getParameter("format");
         if ("json".equals(format)) {
             List<Map<String, Object>> markers = new ArrayList<>();

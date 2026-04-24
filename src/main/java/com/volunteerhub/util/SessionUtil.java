@@ -4,7 +4,6 @@ import com.volunteerhub.model.User;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-/** Удобный доступ к текущему пользователю из сессии. */
 public final class SessionUtil {
     public static final String USER_KEY = "currentUser";
     public static final String FLASH_SUCCESS = "flashSuccess";

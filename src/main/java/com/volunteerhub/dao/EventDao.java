@@ -108,7 +108,30 @@ public class EventDao {
         } catch (SQLException e) { throw new RuntimeException(e); }
     }
 
-    /** Запись на событие. Возвращает true, если запись новая. */
+    public void update(Event e) {
+        String sql = """
+            UPDATE events SET organization_id=?, title=?, description=?, location=?, latitude=?, longitude=?,
+                              event_date=?, max_participants=?, xp_reward=?
+            WHERE id=?
+            """;
+        try (Connection c = DatabaseManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            if (e.getOrganizationId() == null) ps.setNull(1, Types.INTEGER);
+            else                               ps.setInt(1, e.getOrganizationId());
+            ps.setString(2, e.getTitle());
+            ps.setString(3, e.getDescription());
+            ps.setString(4, e.getLocation());
+            ps.setBigDecimal(5, e.getLatitude());
+            ps.setBigDecimal(6, e.getLongitude());
+            ps.setTimestamp(7, Timestamp.valueOf(e.getEventDate()));
+            if (e.getMaxParticipants() == null) ps.setNull(8, Types.INTEGER);
+            else                                ps.setInt(8, e.getMaxParticipants());
+            ps.setInt(9, e.getXpReward() == 0 ? 50 : e.getXpReward());
+            ps.setInt(10, e.getId());
+            ps.executeUpdate();
+        } catch (SQLException ex) { throw new RuntimeException(ex); }
+    }
+
     public boolean join(int eventId, int userId) {
         String sql = "INSERT INTO event_participants(event_id, user_id) VALUES (?,?) ON CONFLICT DO NOTHING";
         try (Connection c = DatabaseManager.getConnection();

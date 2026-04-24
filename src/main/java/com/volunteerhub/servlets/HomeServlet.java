@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.List;
 
-@WebServlet({"/", "/index"})
+@WebServlet({"/home", "/index"})
 public class HomeServlet extends HttpServlet {
 
     private final ProjectDao projectDao = new ProjectDao();
@@ -23,11 +23,9 @@ public class HomeServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        // Топ-3 активных проекта для главной
         List<Project> topProjects = projectDao.findFiltered(null, "ACTIVE");
         if (topProjects.size() > 3) topProjects = topProjects.subList(0, 3);
 
-        // Статистика для счётчиков
         req.setAttribute("statUsers",    userDao.countAll());
         req.setAttribute("statOrgs",     orgDao.countAll());
         req.setAttribute("statProjects", projectDao.countAll());

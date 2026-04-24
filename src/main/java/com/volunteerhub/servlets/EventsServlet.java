@@ -49,7 +49,7 @@ public class EventsServlet extends HttpServlet {
         if ("/join".equals(path)) {
             boolean joined = eventDao.join(eventId, u.getId());
             if (joined) {
-                // начисляем XP за участие
+
                 try (Connection c = com.volunteerhub.util.DatabaseManager.getConnection()) {
                     try (PreparedStatement ps = c.prepareStatement(
                             "UPDATE users SET xp = xp + ? WHERE id = ?")) {

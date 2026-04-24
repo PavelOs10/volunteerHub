@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 public class Project {
     private int id;
     private int organizationId;
-    private String organizationName;   // join
+    private String organizationName;
     private String title;
     private String shortDesc;
     private String fullDesc;
@@ -18,11 +18,10 @@ public class Project {
     private BigDecimal latitude;
     private BigDecimal longitude;
     private String locationName;
-    private String status;             // ACTIVE | FINISHED | PAUSED
+    private String status;
     private LocalDateTime createdAt;
     private LocalDate deadline;
 
-    /** Процент сбора (0–100). */
     public int progressPercent() {
         if (goalAmount == null || goalAmount.signum() == 0 || collected == null) return 0;
         int p = collected.multiply(BigDecimal.valueOf(100))
@@ -31,7 +30,6 @@ public class Project {
         return Math.max(0, Math.min(100, p));
     }
 
-    /** Getter-версия для удобного доступа из JSP EL: ${project.progressPercent} */
     public int getProgressPercent() { return progressPercent(); }
 
     public int getId() { return id; }

@@ -11,7 +11,7 @@ public class Achievement {
     private int xpReward;
     private int threshold;
     private String metric;
-    private boolean unlocked;         // для текущего пользователя
+    private boolean unlocked;
     private LocalDateTime unlockedAt;
 
     public int getId() { return id; }

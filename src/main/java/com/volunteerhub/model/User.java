@@ -3,7 +3,6 @@ package com.volunteerhub.model;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-/** Пользователь системы. */
 public class User {
     private int id;
     private String username;
@@ -14,7 +13,7 @@ public class User {
     private String city;
     private String bio;
     private String avatarUrl;
-    private String role;           // USER | ADMIN
+    private String role;
     private BigDecimal balance;
     private BigDecimal totalDonated;
     private int volunteerHours;
@@ -26,14 +25,11 @@ public class User {
 
     public User() {}
 
-    // === Вспомогательные ===
     public boolean isAdmin() { return "ADMIN".equalsIgnoreCase(role); }
 
-    /** Сколько XP надо для следующего уровня (формула: level * 500). */
     public int xpForNextLevel() { return level * 500; }
     public int getXpForNextLevel() { return xpForNextLevel(); }
 
-    /** Процент прогресса к следующему уровню (0–100). */
     public int levelProgressPercent() {
         int prev = (level - 1) * 500;
         int next = level * 500;
@@ -45,7 +41,6 @@ public class User {
     }
     public int getLevelProgressPercent() { return levelProgressPercent(); }
 
-    // === Геттеры/сеттеры ===
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 

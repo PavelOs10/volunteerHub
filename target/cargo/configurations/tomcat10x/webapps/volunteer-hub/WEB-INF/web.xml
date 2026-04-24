@@ -8,10 +8,9 @@
     <display-name>VolunteerHub</display-name>
 
     <welcome-file-list>
-        <welcome-file>index</welcome-file>
+        <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
 
-    <!-- Страницы ошибок -->
     <error-page>
         <error-code>404</error-code>
         <location>/WEB-INF/views/common/404.jsp</location>
@@ -21,7 +20,6 @@
         <location>/WEB-INF/views/common/500.jsp</location>
     </error-page>
 
-    <!-- Максимальный размер сессии — 30 минут -->
     <session-config>
         <session-timeout>30</session-timeout>
         <cookie-config>

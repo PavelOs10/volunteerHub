@@ -153,7 +153,6 @@ public class ProjectDao {
         } catch (SQLException e) { throw new RuntimeException(e); }
     }
 
-    /** Добавление собранной суммы в рамках транзакции пожертвования. */
     public void addCollected(Connection conn, int projectId, BigDecimal delta) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(
                 "UPDATE projects SET collected = collected + ? WHERE id = ?")) {

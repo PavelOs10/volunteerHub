@@ -14,7 +14,7 @@ public class Organization {
     private String category;
     private boolean verified;
     private LocalDateTime createdAt;
-    private int projectsCount;   // аггрегированное поле (для UI)
+    private int projectsCount;
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }

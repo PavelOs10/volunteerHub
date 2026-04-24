@@ -79,6 +79,7 @@
                 <h2 id="calTitle"></h2>
                 <button onclick="calNext()">→</button>
             </div>
+            <div class="cal-names" id="calNames"></div>
             <div class="cal-grid" id="calGrid"></div>
         </div>
     </div>
